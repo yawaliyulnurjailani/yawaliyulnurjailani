@@ -14,12 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Generate snake
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?color_snake=#FCD535&color_dots=#2b3139,#3a3a1f,#7a6a10,#c9a40e,#FCD535
+            dist/snake.svg?color_snake=#8eb0ff&color_dots=#181c22,#142852,#1c3f8a,#2457d6,#2e6bff
+
+      - name: Build unified 04 GitHub Activity & Snake card
+        run: python3 .github/scripts/style_snake.py dist/snake.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
