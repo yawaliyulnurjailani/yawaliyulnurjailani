@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Builds the unified 04 · GitHub Activity (1200x648) editorial bento SVG
+Builds the unified 04 / GitHub Activity (1200x648) editorial bento SVG
 combining live GitHub GraphQL metrics, Top Languages breakdown, and the
 animated Platane/snk contribution snake in my-portofolio's Geist Variable
-ink / paper / signal (#0d0f12 · #13161a · #f8f9fa · #2e6bff) design system.
+ink / paper / signal (#0d0f12 / #13161a / #f8f9fa / #2e6bff) design system.
 """
 import json
 import os
@@ -44,6 +44,21 @@ LANG_PALETTE = {
     "C++": "#f472b6",
 }
 FALLBACK_COLORS = ["#2e6bff", "#60a5fa", "#818cf8", "#a78bfa", "#38bdf8", "#34d399"]
+
+
+LUCIDE = {
+    "chart": '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+    "code": '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
+    "calendar": '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+}
+
+
+def icon_svg(name: str, x: float, y: float, size: float, color: str, sw: float = 2.0) -> str:
+    s = size / 24.0
+    return (
+        f'<g transform="translate({x:.2f} {y:.2f}) scale({s:.4f})" fill="none" stroke="{color}" '
+        f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{LUCIDE[name]}</g>'
+    )
 
 
 def esc(s: str) -> str:
@@ -299,7 +314,7 @@ def style_snake_svg(raw_svg: str, repo_root: str) -> str:
         ly = 205 + row_idx * 34
         rx_end = lx + 188
         lang_rows.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4.5}" r="4" fill="{col}"/>'
+            icon_svg("code", lx, ly - 12.5, 14, col, 2.2) +
             f'<text x="{lx + 17}" y="{ly}" font-size="13" font-weight="500" fill="{PAPER_50}" letter-spacing="-0.2">{esc(nm)}</text>'
             f'<text x="{rx_end}" y="{ly}" class="t-num" font-size="12.5" font-weight="400" fill="{FG_MUTED}" text-anchor="end">{pct:.1f}%</text>'
         )
@@ -365,8 +380,8 @@ def style_snake_svg(raw_svg: str, repo_root: str) -> str:
       <rect x="40" y="100" width="648" height="46" fill="{INK_800}" fill-opacity="0.55"/>
       <line x1="40" y1="146.5" x2="688" y2="146.5" stroke="{LINE}"/>
 
-      <circle cx="68" cy="123" r="3.2" fill="{C4}"/>
-      <text x="82" y="128" font-size="13.5" font-weight="500" fill="{PAPER_50}" letter-spacing="-0.2">@{esc(username)}<tspan fill="{FG_FAINT}" font-weight="400">  ·  Overview &amp; streak</tspan></text>
+      {icon_svg("chart", 60, 115, 16, C4, 2.0)}
+      <text x="82" y="128" font-size="13.5" font-weight="500" fill="{PAPER_50}" letter-spacing="-0.2">@{esc(username)}<tspan fill="{FG_FAINT}" font-weight="400">  /  Overview &amp; streak</tspan></text>
       <rect x="568" y="112" width="96" height="22" rx="11" fill="{INK_850}" stroke="{LINE}"/>
       <text x="616" y="127" class="t-num" font-size="11.5" font-weight="400" fill="{FG_MUTED}" text-anchor="middle">Past 365 days</text>
 
@@ -384,7 +399,7 @@ def style_snake_svg(raw_svg: str, repo_root: str) -> str:
 
       <text x="498" y="178" font-size="11.5" font-weight="500" fill="{FG_FAINT}" letter-spacing="0.5">REPOS &amp; COMMUNITY</text>
       <text x="498" y="236" class="t-num" font-size="40" font-weight="500" fill="{PAPER_50}" letter-spacing="-2">{metrics['public_repos']}<tspan font-size="24" font-weight="400" fill="{FG_FAINT}"> / </tspan>{metrics['followers']}</text>
-      <text x="498" y="284" class="t-num" font-size="12.5" font-weight="400" fill="{FG_MUTED}">Public repos · Followers</text>
+      <text x="498" y="284" class="t-num" font-size="12.5" font-weight="400" fill="{FG_MUTED}">Public repos / Followers</text>
     </g>
     <rect x="40.5" y="100.5" width="647" height="213" rx="19.5" fill="none" stroke="{LINE}"/>
 
@@ -396,7 +411,7 @@ def style_snake_svg(raw_svg: str, repo_root: str) -> str:
       <rect x="704" y="100" width="456" height="46" fill="{INK_800}" fill-opacity="0.55"/>
       <line x1="704" y1="146.5" x2="1160" y2="146.5" stroke="{LINE}"/>
 
-      <circle cx="732" cy="123" r="3.2" fill="{C4}"/>
+      {icon_svg("code", 724, 115, 16, C4, 2.0)}
       <text x="746" y="128" font-size="13.5" font-weight="500" fill="{PAPER_50}" letter-spacing="-0.2">Top languages</text>
       <text x="1132" y="127.5" font-size="12" font-weight="400" fill="{FG_FAINT}" text-anchor="end">Public repositories</text>
 
@@ -417,8 +432,8 @@ def style_snake_svg(raw_svg: str, repo_root: str) -> str:
       <rect x="40" y="330" width="1120" height="46" fill="{INK_800}" fill-opacity="0.55"/>
       <line x1="40" y1="376.5" x2="1160" y2="376.5" stroke="{LINE}"/>
 
-      <circle cx="68" cy="353" r="3.2" fill="{C4}"/>
-      <text x="82" y="358" font-size="13.5" font-weight="500" fill="{PAPER_50}" letter-spacing="-0.2">Contribution snake<tspan fill="{FG_FAINT}" font-weight="400">  ·  53-week commit calendar</tspan></text>
+      {icon_svg("calendar", 60, 345, 16, C4, 2.0)}
+      <text x="82" y="358" font-size="13.5" font-weight="500" fill="{PAPER_50}" letter-spacing="-0.2">Contribution snake<tspan fill="{FG_FAINT}" font-weight="400">  /  53-week commit calendar</tspan></text>
 
       <text x="{leg_x0 - 8}" y="357" font-size="11.5" font-weight="400" fill="{FG_FAINT}" text-anchor="end">Less</text>
       {legend_elems}

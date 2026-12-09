@@ -38,10 +38,9 @@
     <rect x="0" y="0" width="420" height="2.5" fill="url(#hero-topbar)"/>
 
     <!-- Availability Badge Pill (Hero.tsx) -->
-    <rect x="56" y="42" width="354" height="34" rx="17" fill="#13161a" fill-opacity="0.88" stroke="#272a2f"/>
-    <circle cx="75" cy="59" r="4.5" fill="#4ade80" fill-opacity="0.22"/>
-    <circle cx="75" cy="59" r="2.8" fill="#4ade80"/>
-    <text x="89" y="63.5" font-size="13" font-weight="400" fill="#a2a7af">Open for projects &amp; collaboration<tspan fill="#61666e">  ·  </tspan><tspan fill="#f8f9fa">Riau, Indonesia</tspan></text>
+    <rect x="56" y="42" width="358" height="34" rx="17" fill="#13161a" fill-opacity="0.88" stroke="#272a2f"/>
+    <g transform="translate(67.00 51.00) scale(0.6667)" fill="none" stroke="#4ade80" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></g>
+    <text x="89" y="63.5" font-size="13" font-weight="400" fill="#a2a7af">Open for projects &amp; collaboration<tspan fill="#61666e">  /  </tspan><tspan fill="#f8f9fa">Riau, Indonesia</tspan></text>
 
     <!-- Display Editorial Typography (.t-display: Geist Variable 500, tracking -0.05em) -->
     <text x="54" y="138" font-size="56" font-weight="500" fill="#f8f9fa" letter-spacing="-2.8">Fullstack</text>
@@ -63,7 +62,7 @@
 
     <!-- Domain Pill below HeroMark -->
     <rect x="794" y="314" width="240" height="26" rx="13" fill="#13161a" fill-opacity="0.85" stroke="#272a2f"/>
-    <circle cx="810" cy="327" r="3" fill="#2e6bff"/>
+    <g transform="translate(803.00 320.00) scale(0.5833)" fill="none" stroke="#2e6bff" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
     <text x="920" y="331.5" font-size="12" font-weight="400" fill="#8eb0ff" text-anchor="middle" letter-spacing="-0.1">yawaliyulnurjailani.dev ↗</text>
 
     <!-- Bottom Tech & Tools Bar (Hero.tsx) -->
