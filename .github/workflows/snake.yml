@@ -25,7 +25,9 @@ jobs:
             dist/snake.svg?color_snake=#8eb0ff&color_dots=#181c22,#142852,#1c3f8a,#2457d6,#2e6bff
 
       - name: Build unified 04 GitHub Activity & Snake card
-        run: python3 .github/scripts/style_snake.py dist/snake.svg
+        run: |
+          sudo chown -R $USER:$USER dist
+          python3 .github/scripts/style_snake.py dist/snake.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
